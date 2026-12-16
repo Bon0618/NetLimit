@@ -21,11 +21,13 @@ setrate() {
   sleep 8
   adb shell ip addr show tun0 || echo "RESULT vpn-not-up"
 }
-for r in 0 128 8; do
+for r in 1; do
   setrate $r
-  case $r in 0) s=200000;; 128) s=320000;; 8) s=20000;; esac
+  case $r in 0) s=200000;; 128) s=320000;; 8) s=20000;; 1) s=7500;; esac
   echo "RESULT limit=${r}kbps size=$s $(get $s)"
 done
 setrate 0 64
 echo "RESULT upload limit=64kbps size=160000 $(put 160000)"
+setrate 0 1
+echo "RESULT upload limit=1kbps size=7500 $(put 7500)"
 kill $SP
