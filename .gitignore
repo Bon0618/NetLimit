@@ -3,4 +3,4 @@ build/
 *.jks
 *.keystore
 jniLibs/
-hev/
+/hev/
