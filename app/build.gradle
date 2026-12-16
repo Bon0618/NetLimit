@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.netlimit.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.netlimit.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        app {
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks); storePassword 'netlimit'
+                keyAlias 'netlimit'; keyPassword 'netlimit'
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.app : signingConfigs.debug
+        }
+    }
+    lint { checkReleaseBuilds false }
+}
