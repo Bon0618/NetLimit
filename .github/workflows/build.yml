@@ -48,3 +48,19 @@ jobs:
           arch: x86_64
           target: default
           script: bash ci/e2e.sh
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv app-release.apk NetLimit.apk
+          gh release view v1.0 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            && gh release upload v1.0 NetLimit.apk --clobber -R "$GITHUB_REPOSITORY" \
+            || gh release create v1.0 NetLimit.apk -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "속도 제한 v1.0" --notes "VPN 방식 네트워크 속도 제한 앱"
