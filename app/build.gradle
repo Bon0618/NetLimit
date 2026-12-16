@@ -13,8 +13,8 @@ android {
         app {
             def ks = System.getenv('KEYSTORE_FILE')
             if (ks) {
-                storeFile file(ks); storePassword 'netlimit'
-                keyAlias 'netlimit'; keyPassword 'netlimit'
+                storeFile file(ks); storePassword System.getenv('KEYSTORE_PASSWORD')?.trim()
+                keyAlias 'netlimit'; keyPassword System.getenv('KEYSTORE_PASSWORD')?.trim()
             }
         }
     }
