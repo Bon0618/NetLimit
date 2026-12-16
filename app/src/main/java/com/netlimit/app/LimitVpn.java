@@ -62,6 +62,7 @@ public class LimitVpn extends VpnService {
         if (tun != null) { applyRates(); return START_STICKY; }
         try {
             applyRates();
+            if (VpnService.prepare(this) != null) throw new IOException();
             int port = proxy.start();
             Builder b = new Builder().setSession("속도 제한").setMtu(1500)
                 .addAddress("198.18.0.1", 32).addRoute("0.0.0.0", 0)

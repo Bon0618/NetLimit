@@ -19,7 +19,7 @@ setrate() {
   adb shell "mkdir -p /data/data/$P/shared_prefs; echo \"<?xml version='1.0' encoding='utf-8'?><map><int name=\\\"down\\\" value=\\\"$1\\\" /><int name=\\\"up\\\" value=\\\"${2:-0}\\\" /></map>\" > /data/data/$P/shared_prefs/cfg.xml; chown -R \$(stat -c %u /data/data/$P):\$(stat -c %u /data/data/$P) /data/data/$P/shared_prefs; restorecon -R /data/data/$P/shared_prefs"
   adb shell am start-foreground-service -n $P/.LimitVpn
   sleep 8
-  adb shell ip addr | grep -A2 tun
+  adb shell ip addr show tun0 || echo "RESULT vpn-not-up"
 }
 for r in 0 128 8; do
   setrate $r
